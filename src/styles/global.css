@@ -3078,12 +3078,19 @@ main {
   white-space: nowrap;
 }
 .install-command-single {
-  align-items: center;
+  align-items: flex-start;
 }
 .install-command-single code {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.75;
+}
+.install-command-single .cmd-token {
+  white-space: nowrap;
 }
 .copy-btn.MuiIconButton-root {
   width: 28px;

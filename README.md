@@ -11,6 +11,8 @@ The site is built with **SolidJS**, **Material UI for Solid (`@suid/material`)**
 number tickers, marquee, meteors and a scroll-driven page-transition curtain).
 It is a static bundle — no server, no runtime service, no backend.
 
+**Live site:** https://djjty.github.io/magic-web/
+
 ## Preview
 
 | Overture | a4d case study |
@@ -18,6 +20,7 @@ It is a static bundle — no server, no runtime service, no backend.
 | ![Magic hero](docs/screenshots/hero.png) | ![a4d elephant viewer](docs/screenshots/a4d.png) |
 
 More captures: [Spellbook code lab](docs/screenshots/spellbook.png) ·
+[Install section](docs/screenshots/install.png) ·
 [mobile hero](docs/screenshots/mobile-hero.png)
 
 ## What is inside
@@ -113,8 +116,7 @@ URLs.
    `dist/` with `actions/upload-pages-artifact@v3`, and deploys with
    `actions/deploy-pages@v4`.
 4. Every push to `main`/`master` (or a manual `workflow_dispatch`) redeploys the
-   site. If the repository is `djjty/magic-web`, the URL is
-   **https://djjty.github.io/magic-web/**.
+   site. The live site is **https://djjty.github.io/magic-web/**.
 5. For a custom domain, add it under Pages and commit a `public/CNAME`; the
    relative base keeps working.
 

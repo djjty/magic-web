@@ -57,6 +57,9 @@ function CopyButton(props) {
 export default function Install(props) {
   const { t } = useI18n();
   const cards = t('install.cards');
+  const vscodeCommandParts = cards.vscode.command.split(' ');
+  const vscodeCommandId = vscodeCommandParts.pop();
+  const vscodeCommandPrefix = `${vscodeCommandParts.join(' ')} `;
 
   return (
     <div class="container install-shell">
@@ -157,7 +160,9 @@ export default function Install(props) {
           <p class="install-card-copy">{cards.vscode.copy}</p>
           <div class="install-command install-command-single">
             <code>
-              <span class="cmd-prompt">$</span> {cards.vscode.command}
+              <span class="cmd-prompt">$</span>{' '}
+              <span class="cmd-prefix">{vscodeCommandPrefix}</span>
+              <span class="cmd-token">{vscodeCommandId}</span>
             </code>
             <CopyButton text={cards.vscode.command} />
           </div>
