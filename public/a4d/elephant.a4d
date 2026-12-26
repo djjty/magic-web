@@ -1,0 +1,74 @@
+# Elephant - a4d 1.0.0 recipe
+# Right-handed, +Y up, +Z front. Scene units are meters by convention.
+# Every record is a flat procedural primitive; overlap is intentional.
+
+scene name=Elephant
+
+# --- Palette: soft blue-grey skin, warm ivory and a rosy ear interior ---
+material name=skin color=#8FA8BA roughness=0.82 metallic=0.0
+material name=skin_dark color=#7C94A6 roughness=0.85 metallic=0.0
+material name=belly color=#B7C9D5 roughness=0.86 metallic=0.0
+material name=ear_inner color=#E4B0B8 roughness=0.90 metallic=0.0
+material name=ivory color=#F5EBD4 roughness=0.35 metallic=0.0
+material name=eye_white color=#FFFDF7 roughness=0.18 metallic=0.0
+material name=iris color=#2B211D roughness=0.12 metallic=0.0
+material name=highlight color=#FFFFFF roughness=0.10 metallic=0.0
+material name=cheek color=#E9B9B4 roughness=0.95 metallic=0.0
+material name=tail_tuft color=#586E7E roughness=0.82 metallic=0.0
+material name=tuft color=#5F7586 roughness=0.82 metallic=0.0
+
+# --- Body, belly, head ---
+ellipsoid name=body radii=1.12,0.95,0.86 at=0,1.38,0 material=skin segments=64 rings=32
+ellipsoid name=belly radii=0.77,0.74,0.31 at=0,1.24,0.61 material=belly segments=56 rings=28
+ellipsoid name=head radii=0.72,0.66,0.62 at=0,2.06,0.72 material=skin segments=64 rings=32
+
+# --- Ears: big floppy fans with pink inner ears ---
+ellipsoid name=ear_outer_L radii=0.48,0.62,0.11 at=-0.86,2.1,0.55 material=skin_dark segments=48 rings=24 rotate=0,20,0
+ellipsoid name=ear_inner_L radii=0.34,0.46,0.055 at=-0.885,2.1,0.645 material=ear_inner segments=40 rings=20 rotate=0,20,0
+ellipsoid name=ear_outer_R radii=0.48,0.62,0.11 at=0.86,2.1,0.55 material=skin_dark segments=48 rings=24 rotate=0,-20,0
+ellipsoid name=ear_inner_R radii=0.34,0.46,0.055 at=0.885,2.1,0.645 material=ear_inner segments=40 rings=20 rotate=0,-20,0
+
+# --- Eyes ---
+ellipsoid name=eye_white_L radii=0.092,0.108,0.055 at=-0.34,2.19,1.235 material=eye_white segments=36 rings=18 rotate=0,-12,0
+ellipsoid name=iris_L radii=0.055,0.068,0.028 at=-0.335,2.19,1.272 material=iris segments=32 rings=16 rotate=0,-12,0
+sphere name=eye_highlight_L radius=0.016 at=-0.355,2.207,1.292 material=highlight segments=16 rings=8
+ellipsoid name=cheek_L radii=0.09,0.055,0.025 at=-0.56,1.905,1.065 material=cheek segments=28 rings=14 rotate=0,-30,0
+ellipsoid name=eye_white_R radii=0.092,0.108,0.055 at=0.34,2.19,1.235 material=eye_white segments=36 rings=18 rotate=0,12,0
+ellipsoid name=iris_R radii=0.055,0.068,0.028 at=0.335,2.19,1.272 material=iris segments=32 rings=16 rotate=0,12,0
+sphere name=eye_highlight_R radius=0.016 at=0.315,2.207,1.292 material=highlight segments=16 rings=8
+ellipsoid name=cheek_R radii=0.09,0.055,0.025 at=0.56,1.905,1.065 material=cheek segments=28 rings=14 rotate=0,30,0
+
+# --- Trunk: a chain of overlapping capsules following a lifted curve ---
+ellipsoid name=trunk_root radii=0.31,0.3,0.25 at=0,2,1.22 material=skin segments=40 rings=20
+tube name=trunk points=0,1.99,1.22;-0.00032,1.95936,1.25952;-0.00096,1.91648,1.31616;-0.00144,1.86592,1.38104;-0.00128,1.81224,1.44528;0,1.76,1.5;0.00224,1.70872,1.54504;0.00512,1.65536,1.58632;0.00888,1.60064,1.62408;0.01376,1.54528,1.65856;0.02,1.49,1.69;0.02744,1.43416,1.71824;0.03592,1.37728,1.74312;0.04568,1.32032,1.76488;0.05696,1.26424,1.78376;0.07,1.21,1.8;0.08496,1.15696,1.8136;0.10168,1.10448,1.8244;0.11992,1.05352,1.8324;0.13944,1.00504,1.8376;0.16,0.96,1.84;0.18176,0.91824,1.83928;0.20488,0.87912,1.83544;0.22912,0.84288,1.82896;0.25424,0.80976,1.82032;0.28,0.78,1.81;0.30656,0.75344,1.79784;0.33408,0.72992,1.78352;0.36232,0.70968,1.76728;0.39104,0.69296,1.74936;0.42,0.68,1.73;0.44984,0.6708,1.70872;0.48072,0.6652,1.68536;0.51168,0.6632,1.66064;0.54176,0.6648,1.63528;0.57,0.67,1.61;0.5964,0.67912,1.584;0.6216,0.69216,1.5568;0.6456,0.70864,1.5296;0.6684,0.72808,1.5036;0.69,0.75,1.48;0.71104,0.77552,1.45832;0.73152,0.80496,1.43776;0.75048,0.83664,1.41904;0.76696,0.86888,1.40288;0.78,0.9,1.39;0.7888,0.9324,1.3812;0.794,0.9672,1.376;0.7968,1.0008,1.3732;0.7984,1.0296,1.3716;0.8,1.05,1.37 radii=0.28,0.2766,0.2718,0.2662,0.2604,0.255,0.25,0.245,0.24,0.235,0.23,0.225,0.22,0.215,0.21,0.205,0.2,0.195,0.19,0.185,0.18,0.174968,0.169904,0.164856,0.159872,0.155,0.150256,0.145608,0.141032,0.136504,0.132,0.127504,0.123032,0.118608,0.114256,0.11,0.10584,0.10176,0.09776,0.09384,0.09,0.086256,0.082608,0.079032,0.075504,0.072,0.068264,0.064312,0.060528,0.057296,0.055 material=skin segments=32 capped=true
+
+# --- Tusks: two short curved ivory chains ---
+capsule name=tusk_a_L from=-0.26,1.63,1.28 to=-0.4,1.46,1.5 radius=0.08 material=ivory segments=28 cap_rings=6
+capsule name=tusk_b_L from=-0.4,1.46,1.5 to=-0.46,1.34,1.72 radius=0.06 material=ivory segments=28 cap_rings=6
+capsule name=tusk_c_L from=-0.46,1.34,1.72 to=-0.49,1.29,1.9 radius=0.04 material=ivory segments=24 cap_rings=6
+capsule name=tusk_a_R from=0.26,1.63,1.28 to=0.4,1.46,1.5 radius=0.08 material=ivory segments=28 cap_rings=6
+capsule name=tusk_b_R from=0.4,1.46,1.5 to=0.46,1.34,1.72 radius=0.06 material=ivory segments=28 cap_rings=6
+capsule name=tusk_c_R from=0.46,1.34,1.72 to=0.49,1.29,1.9 radius=0.04 material=ivory segments=24 cap_rings=6
+
+# --- Four chunky legs; the front pair carries three ivory toenails each ---
+ellipsoid name=leg_LF radii=0.29,0.58,0.32 at=-0.56,0.58,0.4 material=skin segments=48 rings=24
+ellipsoid name=nail_LF_1 radii=0.062,0.064,0.036 at=-0.68,0.14,0.549043 material=ivory segments=24 rings=12
+ellipsoid name=nail_LF_2 radii=0.062,0.064,0.036 at=-0.56,0.14,0.59649 material=ivory segments=24 rings=12
+ellipsoid name=nail_LF_3 radii=0.062,0.064,0.036 at=-0.44,0.14,0.549043 material=ivory segments=24 rings=12
+ellipsoid name=leg_RF radii=0.29,0.58,0.32 at=0.56,0.58,0.4 material=skin segments=48 rings=24
+ellipsoid name=nail_RF_1 radii=0.062,0.064,0.036 at=0.44,0.14,0.549043 material=ivory segments=24 rings=12
+ellipsoid name=nail_RF_2 radii=0.062,0.064,0.036 at=0.56,0.14,0.59649 material=ivory segments=24 rings=12
+ellipsoid name=nail_RF_3 radii=0.062,0.064,0.036 at=0.68,0.14,0.549043 material=ivory segments=24 rings=12
+ellipsoid name=leg_LH radii=0.29,0.58,0.32 at=-0.58,0.58,-0.35 material=skin segments=48 rings=24
+ellipsoid name=leg_RH radii=0.29,0.58,0.32 at=0.58,0.58,-0.35 material=skin segments=48 rings=24
+
+# --- Tail and tuft ---
+capsule name=tail_a from=0,1.32,-0.79 to=0.04,1.07,-1.03 radius=0.05 material=skin_dark segments=24 cap_rings=6
+capsule name=tail_b from=0.04,1.07,-1.03 to=0.07,0.97,-1.09 radius=0.038 material=skin_dark segments=20 cap_rings=6
+ellipsoid name=tail_tip radii=0.075,0.13,0.065 at=0.075,0.93,-1.1 material=tail_tuft segments=32 rings=16 rotate=12,0,8
+
+# --- Three little forehead hairs ---
+capsule name=hair_a from=-0.05,2.665,0.74 to=-0.09,2.8,0.72 radius=0.022 material=tuft segments=18 cap_rings=5
+capsule name=hair_b from=0,2.68,0.76 to=0,2.83,0.77 radius=0.022 material=tuft segments=18 cap_rings=5
+capsule name=hair_c from=0.05,2.665,0.74 to=0.1,2.79,0.73 radius=0.022 material=tuft segments=18 cap_rings=5
+
